@@ -1,0 +1,11 @@
+# Dependencies
+backend/node_modules/
+
+# Environment variables and secrets
+backend/.env
+
+# Local database
+backend/database/olive-table.db
+
+# Log files
+*.log

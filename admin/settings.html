@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Settings | The Olive Table</title>
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head>
+<body>
+
+    <aside class="admin-sidebar">
+
+        <h2>The Olive Table</h2>
+
+        <nav class="sidebar-nav">
+            <a href="index.html">Dashboard</a>
+            <a href="index.html#reservations">Reservations</a>
+            <a href="index.html#customers">Customers</a>
+            <a href="sales.html">Sales Management</a>
+            <a href="settings.html" class="active">Settings</a>
+        </nav>
+
+    </aside>
+
+    <main class="admin-main">
+        <div class="section-heading">
+            <div>
+                <h1>Admin Settings</h1>
+                <p>Manage your administrator account.</p>
+            </div>
+            <a href="index.html">Back to Dashboard</a>
+        </div>
+
+        <div class="sales-card">
+            <h3>Profile Information</h3>
+
+            <form id="adminProfileForm">
+                <label>Admin Name</label>
+                <input type="text" id="adminName" required>
+
+                <label>Admin Email</label>
+                <input type="email" id="adminEmail" required>
+
+                <button type="submit">Update Profile</button>
+                <p id="profileMessage"></p>
+            </form>
+
+            <hr style="margin:25px 0;">
+
+            <h3>Change Password</h3>
+
+            <form id="changePasswordForm">
+                <label>Current Password</label>
+                <input type="password" id="currentPassword" required>
+
+                <label>New Password</label>
+                <input type="password" id="newPassword" minlength="8" required>
+
+                <label>Confirm New Password</label>
+                <input type="password" id="confirmPassword" minlength="8" required>
+
+                <button type="submit">Change Password</button>
+                <p id="passwordMessage"></p>
+            </form>
+        </div>
+    </main>
+
+    <script src="settings.js"></script>
+</body>
+</html>

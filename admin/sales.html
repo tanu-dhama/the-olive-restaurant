@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Management | The Olive Table</title>
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+
+    <style>
+        .sales-page {
+            padding: 30px;
+        }
+
+        .sales-page h1 {
+            color: #254b36;
+        }
+
+        .sales-card {
+            background: white;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 12px;
+        }
+
+        .sales-card input,
+        .sales-card select {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 18px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .sales-card button {
+            background: #254b36;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .sales-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .sales-table th,
+        .sales-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        .sales-table th {
+            color: #254b36;
+        }
+
+        #salesMessage {
+            margin-top: 12px;
+        }
+        /* Monthly Revenue Analytics */
+.sales-analytics {
+    background: #fff;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+.sales-analytics h2 {
+    color: #254b36;
+    margin-bottom: 20px;
+}
+
+.monthly-revenue-item {
+    background: #f5f8f5;
+    border-left: 5px solid #315d43;
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+.monthly-revenue-item h3 {
+    color: #254b36;
+    margin-bottom: 10px;
+}
+
+.monthly-revenue-item p {
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.monthly-revenue-item strong {
+    color: #315d43;
+    font-size: 18px;
+}
+/* Monthly Revenue Bar Chart */
+.revenue-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 18px;
+    min-height: 230px;
+    padding: 25px 10px 10px;
+    overflow-x: auto;
+}
+
+.revenue-bar-group {
+    flex: 1;
+    min-width: 65px;
+    text-align: center;
+}
+
+.revenue-bar {
+    width: 100%;
+    max-width: 45px;
+    min-height: 5px;
+    margin: 0 auto;
+    background: #315d43;
+    border-radius: 6px 6px 0 0;
+    transition: height 0.3s ease;
+}
+
+.revenue-bar-group strong {
+    display: block;
+    font-size: 12px;
+    color: #254b36;
+    margin-bottom: 8px;
+}
+
+.revenue-bar-group span {
+    display: block;
+    font-size: 12px;
+    color: #666;
+    margin-top: 8px;
+}
+    </style>
+</head>
+
+<body>
+
+    <aside class="admin-sidebar">
+
+        <h2>The Olive Table</h2>
+
+        <nav class="sidebar-nav">
+            <a href="index.html">Dashboard</a>
+            <a href="index.html#reservations">Reservations</a>
+            <a href="index.html#customers">Customers</a>
+            <a href="sales.html" class="active">Sales Management</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+
+    </aside>
+
+    <main class="sales-page">
+        <h1>Sales Management</h1>
+
+<!-- Total Revenue Card -->
+<div class="sales-card">
+    <h3>Total Revenue</h3>
+    <h1 id="totalRevenue">₹0.00</h1>
+    <p id="totalSales">Total Sales: 0</p>
+</div>
+
+        <p>Record and manage restaurant sales.</p>
+
+        <p>
+            <a href="index.html">← Back to Dashboard</a>
+        </p>
+
+        <section class="sales-card">
+            <h2>Record New Sale</h2>
+            
+            <form id="salesForm">
+
+                <label for="customerName">Customer Name</label>
+                <input type="text" id="customerName"
+                    placeholder="Enter customer name">
+
+                <label for="description">Sale Description</label>
+                <input type="text" id="description"
+                    placeholder="Example: Restaurant food bill" required>
+
+                <label for="amount">Amount (INR ₹)</label>
+                <input type="number" id="amount"
+                    placeholder="Enter amount" min="0.01"
+                    step="0.01" required>
+
+                <label for="paymentMethod">Payment Method</label>
+                <select id="paymentMethod" required>
+                    <option value="">Select payment method</option>
+                    <option value="Cash">Cash</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Card">Card</option>
+                    <option value="Online">Online</option>
+                </select>
+
+                <label for="saleDate">Sale Date</label>
+                <input type="date" id="saleDate" required>
+
+                <button type="submit">Record Sale</button>
+
+                <p id="salesMessage"></p>
+
+            </form>
+        </section>
+
+        <section class="sales-card">
+            <!-- Monthly Revenue Analytics -->
+<div class="sales-analytics">
+    <h2>Monthly Revenue Analytics</h2>
+
+    <div id="monthlyRevenueChart">
+        Loading monthly revenue...
+    </div>
+</div>
+            <h2>All Sales Records</h2>
+            <button
+    type="button"
+    id="refreshSalesBtn"
+    style="background:#254b36; color:white; padding:10px 18px; border:none; border-radius:6px; cursor:pointer; margin:10px 0 15px;"
+>
+    Refresh Sales
+</button>
+            <!-- Sales Search -->
+<input
+    type="text"
+    id="salesSearch"
+    placeholder="Search by customer, description or payment method..."
+    style="width:100%; padding:12px; margin:15px 0; border:1px solid #ddd; border-radius:6px; box-sizing:border-box;"
+>
+<!-- Payment Method Filter -->
+<select id="paymentFilter"
+    style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:6px;">
+
+    <option value="">All Payment Methods</option>
+    <option value="Cash">Cash</option>
+    <option value="UPI">UPI</option>
+    <option value="Card">Card</option>
+    <option value="Online">Online</option>
+
+</select>
+<!-- Sales Date Filter -->
+<input
+    type="date"
+    id="salesDateFilter"
+    style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:6px;"
+>
+            <div style="overflow-x:auto;">
+                <table class="sales-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Payment</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="salesTableBody">
+                        <tr>
+                            <td colspan="6">Loading sales...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Edit Sale Modal -->
+<div id="editSaleModal" style="
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    z-index:9999;
+    justify-content:center;
+    align-items:center;
+">
+
+    <div style="
+        background:white;
+        padding:30px;
+        width:90%;
+        max-width:450px;
+        border-radius:12px;
+        max-height:90vh;
+        overflow-y:auto;
+    ">
+
+        <h2>Edit Sale</h2>
+
+        <form id="editSaleForm">
+
+            <label>Customer Name</label>
+            <input type="text" id="editCustomerName">
+
+            <label>Description</label>
+            <input type="text" id="editDescription" required>
+
+            <label>Amount (₹)</label>
+            <input type="number" id="editAmount" min="1" step="0.01" required>
+
+            <label>Payment Method</label>
+            <select id="editPaymentMethod" required>
+                <option value="Cash">Cash</option>
+                <option value="UPI">UPI</option>
+                <option value="Card">Card</option>
+                <option value="Online">Online</option>
+            </select>
+
+            <label>Sale Date</label>
+            <input type="date" id="editSaleDate" required>
+
+            <br><br>
+
+            <button type="submit">Update Sale</button>
+
+            <button
+                type="button"
+                id="closeEditModal"
+                style="background:#777; color:white;"
+            >
+                Cancel
+            </button>
+
+            <p id="editSaleMessage"></p>
+
+        </form>
+    </div>
+</div>
+
+    </main>
+
+    <script src="sales.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact The Olive Table for dining enquiries, directions and restaurant information.">
+    <title>Contact The Olive Table | Restaurant Enquiries & Reservations</title>
+    <meta name="description" content="Get in touch with The Olive Table for restaurant enquiries, dining information, and reservation assistance. We look forward to welcoming you.">
+<meta name="author" content="The Olive Table">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <nav class="navbar container">
+        <a href="index.html" class="logo">THE <span>OLIVE</span> TABLE<small>RESTAURANT & BAR</small></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+            <li><a href="reservation.html" class="nav-button">Book a Table</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <section class="page-hero contact-page-hero">
+        <div class="page-hero-overlay"></div>
+        <div class="page-hero-content">
+            <span class="eyebrow">WE'D LOVE TO HEAR FROM YOU</span>
+            <h1>Get in <span>Touch.</span></h1>
+            <p>Questions, celebrations or just saying hello? We're here for you.</p>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-heading">
+                <span class="eyebrow dark-eyebrow">CONTACT INFORMATION</span>
+                <h2>Let's Start a <span>Conversation.</span></h2>
+            </div>
+
+            <div class="contact-grid">
+                <article class="contact-card">
+                    <div class="feature-icon">⌖</div>
+                    <h3>Visit Us</h3>
+                    <p>123 Food Street</p>
+                    <p>New Delhi, India</p>
+                </article>
+
+                <article class="contact-card">
+                    <div class="feature-icon">☎</div>
+                    <h3>Call Us</h3>
+                    <p>+91 98765 43210</p>
+                    <p>+91 98765 12345</p>
+                </article>
+
+                <article class="contact-card">
+                    <div class="feature-icon">✉</div>
+                    <h3>Email Us</h3>
+                    <p>hello@theolivetable.com</p>
+                    <p>events@theolivetable.com</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding contact-section">
+        <div class="container contact-form-grid">
+            <div class="contact-information">
+                <span class="eyebrow">COME VISIT US</span>
+                <h2>Good Food Is<br>Closer Than <span>You Think.</span></h2>
+                <p>We look forward to welcoming you for a wonderful dining experience.</p>
+
+                <div class="reservation-detail">
+                    <strong>OPENING HOURS</strong>
+                    <p>Monday – Sunday</p>
+                    <p>12:00 PM – 11:00 PM</p>
+                </div>
+
+                <div class="reservation-detail">
+                    <strong>LOCATION</strong>
+                    <p>123 Food Street, New Delhi, India</p>
+                </div>
+            </div>
+
+            <form class="reservation-form" id="contactForm">
+                <h3>Send Us a Message</h3>
+                <p>We will be happy to hear from you.</p>
+
+                <div class="form-group">
+                    <label for="contactName">Your Name *</label>
+                    <input type="text" id="contactName" placeholder="Full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactEmail">Email Address *</label>
+                    <input type="email" id="contactEmail" placeholder="Your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactSubject">Subject</label>
+                    <input type="text" id="contactSubject" placeholder="What is this about?">
+                </div>
+
+                <div class="form-group">
+                    <label for="contactMessage">Your Message *</label>
+                    <textarea id="contactMessage" rows="5" placeholder="Write your message..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-dark form-button">Send Message →</button>
+                <p class="form-message" id="contactFormMessage" aria-live="polite"></p>
+                
+            </form>
+        </div>
+    </section>
+
+    <section class="map-section">
+        <iframe
+            src="https://www.google.com/maps?q=Connaught%20Place%2C%20New%20Delhi&output=embed"
+            width="100%"
+            height="400"
+            style="border:0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Map showing a sample New Delhi location">
+        </iframe>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand"><a href="index.html" class="logo footer-logo">THE <span>OLIVE</span> TABLE<small>RESTAURANT & BAR</small></a><p>Good food brings people together. Come for the flavours, stay for the moments.</p></div>
+            <div><h4>EXPLORE</h4><a href="index.html">Home</a><a href="about.html">Our Story</a><a href="menu.html">Our Menu</a><a href="gallery.html">Gallery</a></div>
+            <div><h4>VISIT US</h4><p>123 Food Street</p><p>New Delhi, India</p><p>+91 98765 43210</p></div>
+            <div><h4>FOLLOW US</h4><a href="#">Instagram ↗</a><a href="#">Facebook ↗</a><a href="reservation.html">Book a Table</a></div>
+        </div>
+        <div class="footer-bottom"><p>© 2026 The Olive Table. All rights reserved.</p><p>Crafted with care & passion.</p></div>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

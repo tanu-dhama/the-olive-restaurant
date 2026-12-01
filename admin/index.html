@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | The Olive Table</title>
+
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>The Olive Table</h2>
+                <span>ADMIN PANEL</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="active">Dashboard</a>
+                <a href="#reservations">Reservations</a>
+                <a href="#customers">Customers</a>
+                <a href="contacts.html">Contact Messages</a>
+                <a href="sales.html">Sales Management</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Restaurant Management</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to your restaurant admin panel.</p>
+                    <button id="logoutBtn" class="logout-btn">
+    Logout
+</button>
+                </div>
+
+                <div class="admin-profile">
+    <span id="dashboardAdminName">Administrator</span>
+    <div class="profile-avatar" id="dashboardAdminAvatar">A</div>
+</div>
+            </header>
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Reservations</p>
+                    <h2 id="totalReservations">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Pending</p>
+                    <h2 id="pendingReservations">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Confirmed</p>
+                    <h2 id="confirmedReservations">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Cancelled</p>
+                    <h2 id="cancelledReservations">0</h2>
+                </div>
+
+            </section>
+
+<!-- Monthly Booking Analytics -->
+<section class="analytics-section">
+    <h2>Monthly Booking Analytics</h2>
+    <p>Track your restaurant reservations month by month.</p>
+
+    <div id="monthlyChart" class="monthly-chart">
+        <p>Loading analytics...</p>
+    </div>
+</section>
+
+
+            <!-- Reservations Table -->
+            <section class="reservations-section" id="reservations">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Recent Reservations</h2>
+                        <p>Manage your restaurant booking requests.</p>
+                    </div>
+
+                    <button id="refreshBtn">Refresh</button>
+                </div>
+
+                <div id="loadingMessage">Loading reservations...</div>
+
+<!-- Search and Filter -->
+<div class="reservation-filters">
+
+    <input
+        type="text"
+        id="searchReservation"
+        placeholder="Search by customer name or phone..."
+    >
+
+    <select id="filterStatus">
+        <option value="All">All Reservations</option>
+        <option value="Pending">Pending</option>
+        <option value="Confirmed">Confirmed</option>
+        <option value="Cancelled">Cancelled</option>
+    </select>
+
+    <input
+        type="date"
+        id="filterDate"
+    >
+
+    <button type="button" id="clearFilters">
+        Clear Filters
+    </button>
+
+</div>
+
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Customer</th>
+                                <th>Phone</th>
+                                <th>Guests</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reservationTableBody">
+                            <!-- Reservation data will appear here -->
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+<!-- Customer Management -->
+<section class="reservations-section" id="customers">
+
+    <div class="section-heading">
+        <div>
+            <h2>Customer Management</h2>
+            <p>View and manage your restaurant customers.</p>
+        </div>
+
+        <button id="refreshCustomersBtn">Refresh</button>
+    </div>
+
+    <!-- Customer Statistics -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <p>Total Customers</p>
+            <h2 id="totalCustomers">0</h2>
+        </div>
+    </div>
+
+    <!-- Customer Table -->
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Total Bookings</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="customerTableBody">
+                <!-- Customer data will appear here -->
+            </tbody>
+        </table>
+    </div>
+
+    <p id="customerLoadingMessage"></p>
+
+</section>
+
+        </main>
+
+    </div>
+
+    <script src="admin.js"></script>
+
+</body>
+</html>
