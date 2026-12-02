@@ -89,7 +89,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 formMessage.style.color = "#496b45";
 
                 const response = await fetch(
-                    "http://localhost:5000/api/reservations",
+                    "https://the-olive-restaurant.onrender.com/api/reservations",
                     {
                         method: "POST",
                         headers: {
@@ -199,7 +199,7 @@ if (contactForm) {
             messageElement.textContent = "";
 
             const response = await fetch(
-                "http://localhost:5000/api/contact",
+                "https://the-olive-restaurant.onrender.com/api/contact",
                 {
                     method: "POST",
                     headers: {

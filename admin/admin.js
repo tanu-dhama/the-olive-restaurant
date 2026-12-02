@@ -18,7 +18,7 @@ function adminFetch(url, options = {}) {
 async function loadAdminProfile() {
     try {
         const response = await adminFetch(
-            "http://localhost:5000/api/auth/profile"
+            "https://the-olive-restaurant.onrender.com/api/auth/profile"
         );
 
         const result = await response.json();
@@ -60,7 +60,7 @@ async function loadAdminProfile() {
     }
 }
 
-const API_URL = "http://localhost:5000/api/reservations";
+const API_URL = "https://the-olive-restaurant.onrender.com/api/reservations";
 
 const tableBody = document.getElementById("reservationTableBody");
 const loadingMessage = document.getElementById("loadingMessage");
@@ -474,7 +474,7 @@ if (adminProfileForm) {
 
         try {
             const response = await adminFetch(
-                "http://localhost:5000/api/auth/profile",
+                "https://the-olive-restaurant.onrender.com/api/auth/profile",
                 {
                     method: "PUT",
                     headers: {
@@ -527,7 +527,7 @@ if (changePasswordForm) {
 
         try {
             const response = await adminFetch(
-                "http://localhost:5000/api/auth/change-password",
+                "https://the-olive-restaurant.onrender.com/api/auth/change-password",
                 {
                     method: "PUT",
                     headers: {

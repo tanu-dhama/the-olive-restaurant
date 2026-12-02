@@ -12,7 +12,7 @@ loginForm.addEventListener("submit", async function (event) {
     loginMessage.textContent = "Please wait...";
 
     try {
-        const response = await fetch("http://localhost:5000/api/auth/login", {
+        const response = await fetch("https://the-olive-restaurant.onrender.com/api/auth/login", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

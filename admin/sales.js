@@ -8,7 +8,7 @@ const salesDateFilter = document.getElementById("salesDateFilter");
 const refreshSalesBtn = document.getElementById("refreshSalesBtn");
 
 const salesToken = sessionStorage.getItem("adminToken");
-const SALES_API = "http://localhost:5000/api/sales";
+const SALES_API = "https://the-olive-restaurant.onrender.com/api/sales";
 
 // Protect Sales Page
 if (!salesToken) {

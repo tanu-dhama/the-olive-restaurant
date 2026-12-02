@@ -39,7 +39,7 @@ async function loadContactMessages() {
         loadingMessage.textContent = "Loading messages...";
 
         const response = await contactsFetch(
-            "http://localhost:5000/api/contact"
+            "https://the-olive-restaurant.onrender.com/api/contact"
         );
 
         const result = await response.json();
@@ -129,7 +129,7 @@ async function deleteContactMessage(id) {
 
     try {
         const response = await contactsFetch(
-            `http://localhost:5000/api/contact/${id}`,
+            `https://the-olive-restaurant.onrender.com/api/contact/${id}`,
             {
                 method: "DELETE"
             }

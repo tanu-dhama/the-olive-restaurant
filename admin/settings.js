@@ -19,7 +19,7 @@ function adminFetch(url, options = {}) {
 async function loadAdminProfile() {
     try {
         const response = await adminFetch(
-            "http://localhost:5000/api/auth/profile"
+            "https://the-olive-restaurant.onrender.com/api/auth/profile"
         );
 
         const result = await response.json();
@@ -48,7 +48,7 @@ document.getElementById("adminProfileForm").addEventListener("submit", async fun
 
     try {
         const response = await adminFetch(
-            "http://localhost:5000/api/auth/profile",
+            "https://the-olive-restaurant.onrender.com/api/auth/profile",
             {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
@@ -86,7 +86,7 @@ document.getElementById("changePasswordForm").addEventListener("submit", async f
 
     try {
         const response = await adminFetch(
-            "http://localhost:5000/api/auth/change-password",
+            "https://the-olive-restaurant.onrender.com/api/auth/change-password",
             {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
