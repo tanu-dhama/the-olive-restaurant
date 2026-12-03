@@ -108,7 +108,8 @@ button {
     white-space: nowrap;
 }
 
-.logo span {
+.logo > span:not(.logo-text),
+.logo-text > span {
     color: var(--gold);
 }
 
@@ -120,6 +121,31 @@ button {
     text-align: center;
     margin-top: 5px;
 }
+
+/* Logo image beside restaurant name */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-image {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.logo-text {
+    display: block;
+    line-height: 1.2;
+}
+
+.logo-text small {
+    display: block;
+}
+
 
 .nav-links {
     display: flex;
@@ -218,7 +244,7 @@ button {
 }
 
 .home-hero {
-    background-image: url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=90");
+    background-image: url("../assets/images/hero 2.jpeg");
 }
 
 .hero-overlay {
@@ -387,19 +413,19 @@ button {
 }
 
 .about-page-hero {
-    background-image: url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1800&q=90");
+    background-image: url("../assets/images/hero.jpeg");
 }
 
 .menu-page-hero {
-    background-image: url("https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=1800&q=90");
+    background-image: url("../assets/images/chess bite.jpeg");
 }
 
 .gallery-page-hero {
-    background-image: url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=90");
+    background-image: url("../assets/images/hero gallery.jpeg");
 }
 
 .reservation-page-hero {
-    background-image: url("https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1800&q=90");
+    background-image: url("../assets/images/hero 1.jpeg");
 }
 
 .contact-page-hero {
@@ -1082,8 +1108,9 @@ button {
     }
 
     .footer-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
 
 }
 
@@ -1181,10 +1208,11 @@ button {
     /* About */
 
     .about-grid,
-    .reservation-grid,
-    .contact-form-grid {
-        grid-template-columns: 1fr;
-    }
+.reservation-grid,
+.contact-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
 
     .about-images {
         padding-right: 25px;
@@ -1201,13 +1229,16 @@ button {
     /* Menu */
 
     .menu-grid,
-    .testimonial-grid {
-        grid-template-columns: 1fr;
-    }
+.testimonial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
 
     .food-image img {
-        height: 260px;
-    }
+    height: 180px;
+    width: 100%;
+    object-fit: cover;
+}
 
     .menu-category > h2 {
         font-size: 27px;
@@ -1254,8 +1285,9 @@ button {
     /* Contact */
 
     .contact-grid {
-        grid-template-columns: 1fr;
-    }
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
 
     /* Forms */
 
@@ -1276,9 +1308,12 @@ button {
     }
 
     .footer-bottom {
-        flex-direction: column;
-        gap: 8px;
-    }
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
 
 }
 
@@ -1485,4 +1520,156 @@ button {
     .testimonial-card {
         padding: 28px 22px;
     }
+}
+
+
+/* =================================
+   MOBILE LAYOUT FIX
+================================= */
+
+@media (max-width: 700px) {
+
+    /* Keep navbar fixed at top */
+    .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+    }
+
+    /* Gallery: 3 images in one row */
+    .gallery-grid,
+    .full-gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .gallery-grid img,
+    .full-gallery img {
+        width: 100%;
+        height: 125px;
+        object-fit: cover;
+    }
+}
+
+/* Keep 3 columns even on small phones */
+@media (max-width: 400px) {
+
+    .gallery-grid,
+    .full-gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .gallery-grid img,
+    .full-gallery img {
+        height: 105px;
+    }
+}
+/* Compact horizontal footer on mobile */
+
+@media (max-width: 700px) {
+
+    .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .footer-brand {
+        min-width: 0;
+    }
+
+    .footer-brand .footer-logo {
+        display: block;
+        font-size: 8px;
+        line-height: 1.4;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .footer-brand .footer-logo small {
+        display: block;
+        font-size: 6px;
+        letter-spacing: 0;
+    }
+
+    .footer-grid h4 {
+        font-size: 8px;
+        letter-spacing: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .footer-grid p,
+    .footer-grid a {
+        font-size: 8px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .footer-brand > p {
+        font-size: 8px;
+    }
+
+    .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
+/* =================================
+   GLOBAL BUTTON ROUNDED CORNERS
+================================= */
+
+button,
+.btn,
+.nav-button,
+input[type="submit"],
+input[type="button"] {
+    border-radius: 8px;
+}
+/* =================================
+   GLOBAL CARD & IMAGE ROUNDED CORNERS
+================================= */
+
+/* Cards */
+.food-card,
+.feature-card,
+.testimonial-card,
+.team-card,
+.contact-card,
+.gallery-item,
+.about-images img,
+.reservation-form {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Images */
+img {
+    border-radius: 12px;
+}
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-logo .logo-image {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+.footer-logo .logo-text {
+    display: block;
+    line-height: 1.2;
+}
+
+.footer-logo .logo-text small {
+    display: block;
+    margin-top: 3px;
+    white-space: nowrap;
 }

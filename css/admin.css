@@ -744,3 +744,11 @@ button {
         padding: 20px 15px;
     }
 }
+/* Admin Sidebar Brand Logo */
+.admin-brand-logo {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 12px;
+}
